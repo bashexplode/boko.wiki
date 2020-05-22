@@ -15,4 +15,6 @@ The original scanner also seems to stop once it discovers the first case of a vu
 
 The backbone of this tool is based off of scan.py from [DylibHijack](https://github.com/synack/DylibHijack) by Patrick Wardle (@synack).  
 
-[Usage](Standalone Usage)
+## [[Standalone Usage|Standalone Usage]]
+## [[Output Format|Output Format]]
+## [[Using boko As A Class|Using boko As A Class]]
