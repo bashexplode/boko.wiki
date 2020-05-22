@@ -5,7 +5,6 @@ The CSV flag will output two CSV files, one dedicated to vulnerabilities (`outpu
 
 ### \*-vulnerabilities.csv
 Below is a brief description of the vulnerabilities CSV columns:
-"Filename","Full path","File type","Discovery Mode","Vulnerability","Certainty","Read Only Partition (SIP)","Write permission","Hijack This Path","Dylib Load Order"
 | **Column Header**            |  **Description** |
 |--------------------:|:-----------------------------------|
 | Filename          | Name of affected file  |
@@ -25,7 +24,6 @@ boko will scrape all files while searching for executables, so this output conta
 By default, boko removes files such as audio files, images, and other typically reoccuring files in macOS that won't provide help. If you don't like the fact that it removes files just remove the contents of the `self.uninterestingexts` list in the `ExecutableScanner` class. Also, if certain files come up often, feel free to send a pull request to add to that list.  
 
 Below is a brief description of the interesting file CSV columns:
-"Filename","Full path","File type","Write permission"
 | **Column Header**            |  **Description** |
 |--------------------:|:-----------------------------------|
 | Filename          | Name of affected file  |
