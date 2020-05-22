@@ -1,5 +1,0 @@
-boko.py is a static application scanner for macOS that searches for and identifies potential dylib hijacking and weak dylib vulnerabilities for application executables, as well as identifies scripts an application may use that have the potential to be backdoored. It also calls out interesting files and lists them instead of manually browsing the file system for analysis.
-
-The reason behind creating this tool was because I wanted more control over the data Dylib Hijack Scanner discovered, and also have the ability to scan specific applications. Along the way since the tool already scans all files, I added in the functionality to identify executable scripts that may allow backdooring, as well as listing any interesting files for analysis.
-
-The backbone of this tool is based off of scan.py from [DylibHijack](https://github.com/synack/DylibHijack) by Patrick Wardle (@synack).
