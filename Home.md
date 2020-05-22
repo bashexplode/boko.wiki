@@ -14,3 +14,5 @@ The original scanner also seems to stop once it discovers the first case of a vu
 | Low        | Low chance this is exploitable because of late load order, but knowledge is power  |
 
 The backbone of this tool is based off of scan.py from [DylibHijack](https://github.com/synack/DylibHijack) by Patrick Wardle (@synack).  
+
+[Usage](Standalone Usage)
