@@ -22,7 +22,7 @@ bokoscanner = ExecutableScanner(verbosity, sipdisabled)
 ```  
 
 ## Discovery scan functions
-Next, you can choose the type of scan you want to perform. The base information discovered here is stored within a dictionary. This information consists of the file path as the dictionary key, whether or not the file is `writable` under the current user context, the `filename`, the `filetypeh` if it is an interesting file, whether or not it will `parse` the file, and set the `mode` key as "Passive" for the time being.
+Next, you can choose the type of scan you want to perform. The base information discovered here is stored within a dictionary. This information consists of the `filepath` as the dictionary key, whether or not the file is `writable` under the current user context, the `filename`, the `filetypeh` if it is an interesting file, whether or not it will `parse` the file, and set the `mode` key as "Passive" for the time being.
 * The `loadedBinaries` function will scan all currently running binaries. If `sipdisabled` is set to `True` this will scan all binaries running (not recommended), otherwise this function will scan everything running except for system binaries.
 ```Python
 bokoscanner.loadedBinaries()
@@ -44,7 +44,7 @@ bokoscanner.parseExecutables()
 ```
 
 ## Processing functions
-After the files discovered are parsed as executables, scripts, and other interesting files. You'll want to process the data. Here there are a few methods: `processBinariesPassive`, `processBinariesActive`, `ProcessScriptBackdoors`, and `ProcessInterestingFiles`. This is where boko will store vulnerability information on the files it processes. Under the vulnerable key these functions will store a list of dictionaries within the `WeakDylib`, `DylibHijack`, and `BackdoorableScript` keys. The dictionaries in these lists will store the `Certainty` of the vulnerability, the `hijackPath` path to use to exploit the vulnerability, the `WriteAccess` of the hijackable path, the `LoadOrder` of the rpath that is expanded, and whether or not the hijack path is within a SIP `ReadOnlyPartition`.   
+After the files discovered are parsed as executables, scripts, and other interesting files. You'll want to process the data. Here there are a few methods: `processBinariesPassive`, `processBinariesActive`, `ProcessScriptBackdoors`, and `ProcessInterestingFiles`. This is where boko will store vulnerability information on the files it processes. Under the `vulnerable` key these functions will store a list of dictionaries within the `WeakDylib`, `DylibHijack`, and `BackdoorableScript` keys. The dictionaries in these lists will store the `Certainty` of the vulnerability, the `hijackPath` path to use to exploit the vulnerability, the `WriteAccess` of the hijackable path, the `LoadOrder` of the rpath that is expanded, and whether or not the hijack path is within a SIP `ReadOnlyPartition`.   
 * The `processBinariesPassive` function will only process the executable and dylib information that was discovered through parsing based on the file type header.  
 ```Python
 bokoscanner.processBinariesPassive()
