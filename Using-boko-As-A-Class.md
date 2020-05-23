@@ -37,7 +37,7 @@ bokoscanner.installedBinaries(path)
 bokoscanner.installedBinaries()
 ```
 
-## Parsing file function
+## File parsing function
 Once one or all of the scan types are selected, boko needs to parse the files discovered for executables, scripts, and dylibs with the `parseExecutables` function. This function will only read files to view file headers and does not perform any execution. This will store additional dictionary items under the main `filepath` key. If the file is an executable boko will store load command information under the `load` key, including `LC_RPATHs` as a list, `LC_LOAD_WEAK_DYLIBs` as a list, and `LC_LOAD_DYLIBs` as a list; boko will also create a `vulnerable` placeholder key for scripts and binaries; and finally store the `filetype` if it is a binary and the human readable file type as `filetypeh` under the main `filepath` key.  
 ```Python
 bokoscanner.parseExecutables()
